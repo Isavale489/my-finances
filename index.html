@@ -7,7 +7,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Mis Finanzas" />
   <meta name="theme-color" content="#0f766e" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230f766e'/><text x='50' y='68' font-family='sans-serif' font-size='56' font-weight='bold' fill='white' text-anchor='middle'>$</text></svg>" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230f766e'/><rect x='23' y='52' width='14' height='25' rx='6' fill='%23baf3ea'/><rect x='43' y='38' width='14' height='39' rx='6' fill='%23e0faf5'/><rect x='63' y='23' width='14' height='54' rx='6' fill='white'/><circle cx='30' cy='33' r='7.5' fill='%23fde047'/></svg>" />
   <title>Mis Finanzas — Quincenas, Presupuesto y Metas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -208,6 +211,33 @@
     .brand-sub {
       font-size: 0.77rem;
       color: var(--text-muted);
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+    .save-pill.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .save-pill.pulse {
+      transform: scale(1.05);
+    }
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
     }
 
     /* Tarjeta de Perfil en Sidebar */
@@ -915,7 +945,14 @@
   <header class="mobile-header">
     <div class="mobile-header-row1">
       <div class="flex-gap" style="flex:1; min-width:0;">
-        <div class="brand-badge" style="width:34px;height:34px;font-size:1rem;border-radius:10px;">$</div>
+        <div class="brand-badge" style="width:36px;height:36px;border-radius:11px;" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="50" width="16" height="30" rx="7" fill="rgba(255,255,255,0.72)"/>
+            <rect x="42" y="34" width="16" height="46" rx="7" fill="rgba(255,255,255,0.88)"/>
+            <rect x="66" y="18" width="16" height="62" rx="7" fill="#ffffff"/>
+            <circle cx="26" cy="29" r="9" fill="#fde047"/>
+          </svg>
+        </div>
         <select id="profileSelectMobile" onchange="switchProfile(this.value)" style="padding:7px 10px; font-weight:700; flex:1; max-width:190px;" aria-label="Perfil activo"></select>
       </div>
       <div class="flex-gap">
@@ -925,8 +962,13 @@
       </div>
     </div>
     <div class="mobile-header-row2">
-      <span class="text-muted">Tasa del día (Bs/$):</span>
-      <input type="number" id="mobileRateInput" class="rate-small" style="width:92px;padding:4px 8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text-main);font-weight:700;text-align:right;" step="0.01" min="0.01" onchange="onGlobalRateChange(this.value)" />
+      <span id="saveStatusMobile" class="save-pill" onclick="navigateTo('ajustes')" style="cursor:pointer;" title="Toca para ver detalles de memoria">
+        <span class="save-dot"></span><span>Guardado</span>
+      </span>
+      <div class="flex-gap">
+        <span class="text-muted">Tasa Bs/$:</span>
+        <input type="number" id="mobileRateInput" class="rate-small" style="width:86px;padding:4px 8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text-main);font-weight:700;text-align:right;" step="0.01" min="0.01" onchange="onGlobalRateChange(this.value)" />
+      </div>
     </div>
   </header>
 
@@ -937,11 +979,22 @@
          ==================================================================== -->
     <aside class="sidebar">
       <div class="brand-row">
-        <div class="brand-badge">$</div>
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="50" width="16" height="30" rx="7" fill="rgba(255,255,255,0.72)"/>
+            <rect x="42" y="34" width="16" height="46" rx="7" fill="rgba(255,255,255,0.88)"/>
+            <rect x="66" y="18" width="16" height="62" rx="7" fill="#ffffff"/>
+            <circle cx="26" cy="29" r="9" fill="#fde047"/>
+          </svg>
+        </div>
         <div>
           <div class="brand-name">Mis Finanzas</div>
           <div class="brand-sub" id="brandPlanYear">Plan personal 2027</div>
         </div>
+      </div>
+
+      <div id="saveStatusSidebar" class="save-pill" onclick="navigateTo('ajustes')" style="cursor:pointer; justify-content:center;" title="Ver diagnóstico de almacenamiento">
+        <span class="save-dot"></span><span>Guardado en este equipo</span>
       </div>
 
       <!-- Selector de Perfil (Tú / Mamá / Familiar) -->
@@ -1349,7 +1402,18 @@
         <div class="page-top">
           <div>
             <h2>⏰ Alarmas, Apariencia y Perfiles</h2>
-            <p>Personaliza los colores, crea perfiles para tu familia y activa recordatorios en tu teléfono.</p>
+            <p>Personaliza los colores, verifica tu memoria guardada y crea perfiles para tu familia.</p>
+          </div>
+        </div>
+
+        <!-- Diagnóstico en vivo de Almacenamiento Local -->
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <div class="card-title">💾 Estado de tus Datos en este Dispositivo</div>
+              <div class="card-desc" style="margin-bottom:0;" id="storageDiagnosticText">Comprobando memoria permanente del navegador...</div>
+            </div>
+            <button class="btn btn-soft btn-sm" onclick="runStorageSelfTest()">🔍 Verificar guardado ahora</button>
           </div>
         </div>
 
@@ -1473,10 +1537,14 @@
     const PALETTES = ['emerald', 'rose', 'indigo', 'amber'];
     let memoryFallbackStore = null;
 
+    let storagePersistedOk = true;
+    let lastSavedClock = '';
+
     function safeReadStorage() {
       try {
         return localStorage.getItem(APP_STORAGE_KEY);
       } catch (e) {
+        storagePersistedOk = false;
         return memoryFallbackStore;
       }
     }
@@ -1485,9 +1553,36 @@
       memoryFallbackStore = str;
       try {
         localStorage.setItem(APP_STORAGE_KEY, str);
+        const verifyBack = localStorage.getItem(APP_STORAGE_KEY);
+        storagePersistedOk = (verifyBack === str);
+        lastSavedClock = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
       } catch (e) {
+        storagePersistedOk = false;
         console.warn('localStorage restringido en este visor:', e);
       }
+      updateSaveIndicators(true);
+    }
+
+    function updateSaveIndicators(animate) {
+      const mEl = document.getElementById('saveStatusMobile');
+      const sEl = document.getElementById('saveStatusSidebar');
+      const timeTag = lastSavedClock ? ` · ${lastSavedClock}` : '';
+      const htmlMobile = storagePersistedOk
+        ? `<span class="save-dot"></span><span>✓ Guardado${timeTag}</span>`
+        : `<span class="save-dot"></span><span>⚠️ Modo temporal</span>`;
+      const htmlSide = storagePersistedOk
+        ? `<span class="save-dot"></span><span>✓ Guardado en este equipo${timeTag}</span>`
+        : `<span class="save-dot"></span><span>⚠️ Pestaña privada (sin memoria fija)</span>`;
+
+      [mEl, sEl].forEach((el, idx) => {
+        if (!el) return;
+        el.className = 'save-pill' + (storagePersistedOk ? '' : ' warn');
+        el.innerHTML = idx === 0 ? htmlMobile : htmlSide;
+        if (animate) {
+          el.classList.add('pulse');
+          setTimeout(() => el.classList.remove('pulse'), 260);
+        }
+      });
     }
 
     const MONTHS = [
@@ -1867,6 +1962,7 @@
 
       const p = getProfile();
       document.getElementById('brandPlanYear').textContent = `Plan personal ${p.planYear || 2027}`;
+      updateSaveIndicators(false);
     }
 
     function renderCurrentPage() {
@@ -2788,6 +2884,8 @@
         ? 'Última copia guardada: ' + new Date(appState.lastBackupISO).toLocaleDateString('es-ES')
         : 'Guarda una copia de todos tus perfiles cuando quieras.';
 
+      renderStorageDiagnostic();
+
       document.getElementById('profilesManageList').innerHTML = appState.profiles.map(pr => `
         <div class="row-card">
           <div class="row-left">
@@ -2830,6 +2928,32 @@
       saveAppState();
       renderCurrentPage();
       showToast('✓ Revisión marcada con fecha de hoy.');
+    }
+
+    function renderStorageDiagnostic() {
+      const diagEl = document.getElementById('storageDiagnosticText');
+      if (!diagEl) return;
+      let totalTx = 0;
+      appState.profiles.forEach(pr => {
+        (pr.months || []).forEach(m => { totalTx += (m.transactions || []).length; });
+      });
+      if (storagePersistedOk) {
+        const raw = safeReadStorage() || '';
+        const kb = Math.max(1, Math.round(raw.length / 1024));
+        diagEl.innerHTML = `<span class="text-ok" style="font-weight:700;">✅ Memoria permanente activa y verificada</span> · Tienes <strong>${appState.profiles.length} perfil(es)</strong> y <strong>${totalTx} gasto(s)</strong> grabados en este dispositivo (${kb} KB). Aunque cierres Safari/Chrome o apagues el teléfono, tus datos siguen aquí.`;
+      } else {
+        diagEl.innerHTML = `<span class="text-warn" style="font-weight:700;">⚠️ Atención:</span> Tu navegador está en Navegación Privada o bloqueando la memoria local. Abre el link en una pestaña normal de Safari/Chrome para que los datos queden fijos.`;
+      }
+    }
+
+    function runStorageSelfTest() {
+      saveAppState();
+      renderStorageDiagnostic();
+      if (storagePersistedOk) {
+        showToast('✅ Prueba exitosa: tus datos están grabados de forma segura en este dispositivo.');
+      } else {
+        alert('Atención: Estás en modo privado/incógnito o visor restringido. Usa Safari o Chrome en modo normal.');
+      }
     }
 
     function downloadCalendarICS(days) {
