@@ -1,7 +1,7 @@
 {
-  "name": "Mis Finanzas — Quincenas y Metas",
-  "short_name": "Mis Finanzas",
-  "description": "Control personal y familiar de quincenas, presupuesto, deudas y metas de ahorro.",
+  "name": "Finanzas Claras — Presupuesto y Metas",
+  "short_name": "Finanzas Claras",
+  "description": "Organiza tus ingresos, presupuesto, gastos, deudas y metas de ahorro de forma privada en tu dispositivo.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f6f6f3",
